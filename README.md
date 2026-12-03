@@ -2,6 +2,30 @@
 
 Прототип VPN для Android с маршрутизацией для Telegram и ChatGPT. Сетевое ядро также запускается на Mac с Apple Silicon как локальный SOCKS5-прокси по адресу `127.0.0.1:17680`. Оно оставляет системное подключение Mac в прежнем состоянии.
 
+## Скачать полные сборки
+
+| Платформа | Скачивание | Запуск |
+| --- | --- | --- |
+| Windows 10/11 x64 | [Скачать ZIP с установщиком TUN, VPNSoft.exe и движками](https://github.com/aillmdevel-tech/VPNSoft/releases/download/desktop-setup-ee4f55d/VPNSoft-Windows-x64-Setup.zip) | Распакуйте ZIP и запустите `Setup-VPNSoft.cmd`. [Инструкция для Windows](windows/README-EXE.md) |
+| macOS 13+ на Apple Silicon | [Скачать официальный ZIP macOS 0.53](https://route.centv.ru/route-macos.zip) | Распакуйте архив и откройте `Маршрут.app`. |
+| Android 9+ | [Скачать официальный APK 0.53](https://route.centv.ru/route.apk) | Откройте скачанный APK на телефоне. |
+
+Для подключения импортируйте свой профиль или приватный ZIP-комплект. Архивы приложения не содержат профилей и ключей.
+
+## Сборка из исходников
+
+Архивы для проверки доступны в разделе **Artifacts** завершённых запусков **Desktop builds**. Сборка macOS для проверки подписана ad hoc. Для публичного распространения новой сборки macOS требуются подпись Developer ID и нотариализация. [Сценарий сборки](.github/workflows/desktop.yml)
+
+Для сборки Windows на Windows x64 установите Node.js 24 и .NET 10 SDK, затем выполните в PowerShell:
+
+```powershell
+./windows/fetch-build-inputs.ps1 -Destination build/inputs
+./build-windows.ps1 -Engines build/inputs/engines -ElectronRuntime build/inputs/electron -DotnetRuntime build/inputs/dotnet -OutputDir build/VPNSoft-Windows-x64
+node windows/smoke-test.cjs build/VPNSoft-Windows-x64
+```
+
+Сценарий загрузки сверяет контрольные суммы архивов Windows, включая .NET Runtime. Проверка macOS использует движки из официального комплекта 0.53, сверенного по SHA-256. При смене upstream-версии или архива обновите закреплённый хеш либо передайте каталог собственных проверенных движков в `build_macos.zsh`.
+
 ## Планета и персонажи
 
 Кнопка «Серверы» или горизонтальный свайп по сцене открывает 3D-глобус. Вращайте его свайпом или перетаскиванием. «К серверам» возвращает исходный вид. Метки вычисляются по координатам города и скрываются на обратной стороне планеты. Текущие подсети Софии, Цюриха и Кишинёва определяются по [геоданным AlexHost](https://alexhost.com/alexhost_geofeed.csv). Контуры суши взяты из [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). Профили без подтверждённой локации остаются доступны в списке.
